@@ -18,6 +18,7 @@
         <nimbus-jose-jwt.version>10.3</nimbus-jose-jwt.version>
         <rocketmq-spring.version>2.3.6</rocketmq-spring.version>
         <mybatis-spring-boot.version>4.0.1</mybatis-spring-boot.version>
+        <archunit.version>1.4.1</archunit.version>
     </properties>
 
     <dependencyManagement>
@@ -72,6 +73,36 @@
                 <artifactId>platform-gateway</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.moonligh</groupId>
+                <artifactId>platform-runtime-contract</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.moonligh</groupId>
+                <artifactId>platform-runtime-execution</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.moonligh</groupId>
+                <artifactId>platform-runtime-tools</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.moonligh</groupId>
+                <artifactId>platform-runtime-quality</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.moonligh</groupId>
+                <artifactId>platform-runtime-evaluation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.moonligh</groupId>
+                <artifactId>platform-runtime-governance</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <dependency>
                 <groupId>org.apache.rocketmq</groupId>
@@ -97,6 +128,11 @@
                 <groupId>org.mybatis.spring.boot</groupId>
                 <artifactId>mybatis-spring-boot-starter</artifactId>
                 <version>${mybatis-spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.resilience4j</groupId>

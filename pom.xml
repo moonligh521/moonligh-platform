@@ -31,6 +31,12 @@
         <module>platform-mq</module>
         <module>platform-observability</module>
         <module>platform-gateway</module>
+        <module>platform-runtime-contract</module>
+        <module>platform-runtime-execution</module>
+        <module>platform-runtime-tools</module>
+        <module>platform-runtime-quality</module>
+        <module>platform-runtime-evaluation</module>
+        <module>platform-runtime-governance</module>
     </modules>
 
 
@@ -46,6 +52,7 @@
         <redisson.version>4.3.0</redisson.version>
         <resilience4j.version>2.3.0</resilience4j.version>
         <xxl-job.version>3.4.2</xxl-job.version>
+        <archunit.version>1.4.1</archunit.version>
     </properties>
 
     <dependencyManagement>
