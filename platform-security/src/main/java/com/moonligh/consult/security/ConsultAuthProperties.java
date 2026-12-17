@@ -21,6 +21,8 @@ public class ConsultAuthProperties {
             "/actuator/health"));
     private List<String> openPathPrefixes = new ArrayList<>(List.of("/internal/", "/api/pay/callback"));
     private List<String> staffOnlyPrefixes = new ArrayList<>(List.of("/api/admin/", "/api/doctor/"));
+    /** 为 true 时没有合法 JWT 就拒绝，不再读取账号头。默认关闭。 */
+    private boolean requireBearer;
 
     public String getJwtSecret() {
         return jwtSecret;
@@ -68,5 +70,13 @@ public class ConsultAuthProperties {
 
     public void setStaffOnlyPrefixes(List<String> staffOnlyPrefixes) {
         this.staffOnlyPrefixes = staffOnlyPrefixes;
+    }
+
+    public boolean isRequireBearer() {
+        return requireBearer;
+    }
+
+    public void setRequireBearer(boolean requireBearer) {
+        this.requireBearer = requireBearer;
     }
 }

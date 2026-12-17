@@ -27,6 +27,8 @@ public class AccountAuthFilter extends OncePerRequestFilter {
     private final List<String> openPaths;
     private final List<String> openPathPrefixes;
     private final List<String> staffOnlyPrefixes;
+    /** 为 true 时没有 JWT 就拒绝。 */
+    private final boolean requireBearer;
     private final ObjectMapper mapper = new ObjectMapper();
 
     public AccountAuthFilter(AuthTokens tokens, ConsultAuthProperties properties) {
@@ -34,6 +36,7 @@ public class AccountAuthFilter extends OncePerRequestFilter {
         this.openPaths = List.copyOf(properties.getOpenPaths());
         this.openPathPrefixes = List.copyOf(properties.getOpenPathPrefixes());
         this.staffOnlyPrefixes = List.copyOf(properties.getStaffOnlyPrefixes());
+        this.requireBearer = properties.isRequireBearer();
     }
 
     @Override
@@ -61,6 +64,9 @@ public class AccountAuthFilter extends OncePerRequestFilter {
             String bearer = request.getHeader(AuthTokens.HEADER);
             if (bearer != null && !bearer.isBlank()) {
                 AccountIds.bind(request, tokens.parse(bearer));
+            } else if (requireBearer) {
+                // 本服务要求令牌时，不接受裸账号头。
+                throw new BusinessException(ErrorCode.LOGIN_REQUIRED);
             } else {
                 AccountIds.of(request);
             }
