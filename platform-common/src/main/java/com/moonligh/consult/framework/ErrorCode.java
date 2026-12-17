@@ -2,7 +2,7 @@ package com.moonligh.consult.framework;
 
 /**
  * 业务错误码，失败时放在 Result 的 code 里。
- * 1xxx 通用，11xx～13xx 挂号，21xx～30xx 营养，31xx 临床数据仓库，41xx 报告解读。接口和数据库都传数字。
+ * 1xxx 通用，11xx～13xx 挂号，21xx～30xx 营养，31xx 临床数据仓库，41xx 报告解读，51xx 合同审查。接口和数据库都传数字。
  */
 public enum ErrorCode {
 
@@ -90,7 +90,34 @@ public enum ErrorCode {
     REPORT_INTERPRETATION_INVALID(4107, "解读校验未通过"),
     REPORT_IDENTITY_CONFLICT(4108, "报告身份与就诊人冲突"),
     REPORT_CRITICAL_COVERAGE_UNKNOWN(4109, "危急覆盖未知，不能判定安全"),
-    REPORT_IDENTITY_MISSING(4110, "身份缺失，禁止自动归档");
+    REPORT_IDENTITY_MISSING(4110, "身份缺失，禁止自动归档"),
+
+    /** 合同审查 51xx。 */
+    CONTRACT_MATTER_NOT_FOUND(5101, "事项不存在或无权访问"),
+    CONTRACT_DOCUMENT_NOT_FOUND(5102, "文档不存在或不属于可访问事项"),
+    CONTRACT_REVIEW_NOT_FOUND(5103, "审查不存在或无权访问"),
+    CONTRACT_PLAYBOOK_NOT_FOUND(5104, "检查配置或版本不存在"),
+    CONTRACT_LEGAL_BASIS_SNAPSHOT_NOT_FOUND(5105, "法条快照不存在"),
+    CONTRACT_EXPORT_NOT_FOUND(5106, "导出不存在"),
+    CONTRACT_IDEMPOTENCY_CONFLICT(5110, "同一幂等键对应不同请求摘要"),
+    CONTRACT_REVIEW_STATE_CONFLICT(5111, "当前审查阶段不允许执行该操作"),
+    CONTRACT_REVIEW_PACKAGE_CONFLICT(5112, "客户端审查包哈希与服务端不一致"),
+    CONTRACT_REVISION_OVERLAP_CONFLICT(5113, "修订区间冲突，禁止签核"),
+    CONTRACT_DOCUMENT_TYPE_UNSUPPORTED(5120, "不是 DOCX 或 UTF-8 TXT"),
+    CONTRACT_DOCUMENT_TOO_LARGE(5121, "超过服务配置上限"),
+    CONTRACT_DOCUMENT_STRUCTURE_UNSUPPORTED(5122, "存在无法可靠映射的非空结构"),
+    CONTRACT_DOCUMENT_PARSE_FAILED(5123, "文档解析技术失败"),
+    CONTRACT_PLAYBOOK_VALIDATION_FAILED(5130, "静态或黄金集门禁失败"),
+    CONTRACT_PLAYBOOK_PUBLISH_CONFLICT(5131, "状态或内容哈希不允许发布"),
+    CONTRACT_LEGAL_BASIS_NOT_PUBLISHABLE(5132, "法条快照未复核或哈希已变化"),
+    CONTRACT_LEGAL_BASIS_RETIRE_CONFLICT(5133, "当前状态不能退役"),
+    CONTRACT_LEGAL_BASIS_REVIEW_CONFLICT(5134, "法条复核时状态或内容哈希冲突"),
+    CONTRACT_PLAYBOOK_SCOPE_MISMATCH(5135, "配置与事项合同类型、立场或口径不匹配"),
+    CONTRACT_REVIEW_EXECUTION_FAILED(5140, "审查阶段执行失败"),
+    CONTRACT_MODEL_UNAVAILABLE(5141, "必需模型不可用"),
+    CONTRACT_RED_LINE_ACK_REQUIRED(5150, "未确认仍开放的红线"),
+    CONTRACT_SIGN_OFF_CONFLICT(5151, "签核并发、重复或状态冲突"),
+    CONTRACT_EXPORT_NOT_READY(5152, "审查未签核或导出条件不满足");
 
     /** 放进 Result.code 的数字。 */
     private final int code;

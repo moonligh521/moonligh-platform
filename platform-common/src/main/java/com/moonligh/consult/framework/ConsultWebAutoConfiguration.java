@@ -4,20 +4,25 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.Ordered;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import jakarta.servlet.Filter;
 
 /**
- * Servlet 服务共用：统一异常、跨域、traceId。靠 AutoConfiguration.imports 装载，业务不要扫框架包。
+ * Servlet 服务共用：统一异常、跨域、traceId、可选幂等键校验。靠 AutoConfiguration.imports 装载，业务不要扫框架包。
  */
 @AutoConfiguration
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 @ConditionalOnClass(Filter.class)
+@EnableConfigurationProperties(IdempotencyKeyProperties.class)
 @Import({GlobalExceptionHandler.class, WebCorsConfiguration.class})
 public class ConsultWebAutoConfiguration {
 
@@ -28,6 +33,22 @@ public class ConsultWebAutoConfiguration {
                 new TraceIdFilter(source.getIfAvailable(() -> TraceIdSource.NONE)));
         bean.setName("traceIdFilter");
         bean.setOrder(Ordered.HIGHEST_PRECEDENCE + 10);
+        bean.addUrlPatterns("/*");
+        return bean;
+    }
+
+    @Bean
+    @ConditionalOnProperty(prefix = "moonligh.idempotency", name = "enabled", havingValue = "true")
+    @ConditionalOnMissingBean(name = "idempotencyKeyFilter")
+    public FilterRegistrationBean<IdempotencyKeyFilter> idempotencyKeyFilter(
+            IdempotencyKeyProperties properties,
+            ObjectProvider<ObjectMapper> objectMapper) {
+        IdempotencyKeyFilter filter = new IdempotencyKeyFilter(
+                properties,
+                objectMapper.getIfAvailable(ObjectMapper::new));
+        FilterRegistrationBean<IdempotencyKeyFilter> bean = new FilterRegistrationBean<>(filter);
+        bean.setName("idempotencyKeyFilter");
+        bean.setOrder(Ordered.HIGHEST_PRECEDENCE + 20);
         bean.addUrlPatterns("/*");
         return bean;
     }

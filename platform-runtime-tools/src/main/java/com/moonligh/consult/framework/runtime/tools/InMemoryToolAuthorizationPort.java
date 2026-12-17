@@ -6,10 +6,10 @@ import com.moonligh.consult.framework.runtime.execution.PayloadDigest;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.List;
+import com.moonligh.consult.framework.Ids;
 
 /**
  * 按 stageCode + toolCode + action 授权。未注册工具在调用前返回 TOOL_POLICY_VIOLATION。
@@ -45,7 +45,7 @@ public final class InMemoryToolAuthorizationPort implements ToolAuthorizationPor
         String digest = PayloadDigest.sha256(
                 request.toolCode(), request.action(), request.dataDomain(), String.valueOf(request.safeTags()));
         ToolInvocationReceipt receipt = new ToolInvocationReceipt(
-                UUID.randomUUID().toString().replace("-", ""),
+                Ids.newCompact(),
                 context.runId(),
                 request.toolCode(),
                 request.action(),

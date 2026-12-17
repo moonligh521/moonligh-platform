@@ -8,11 +8,11 @@ import com.moonligh.consult.framework.runtime.contract.StageCodeRegistry;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.moonligh.consult.framework.Ids;
 
 public final class InMemoryExecutionTracePort implements ExecutionTracePort {
 
@@ -169,7 +169,7 @@ public final class InMemoryExecutionTracePort implements ExecutionTracePort {
     }
 
     private static String newId() {
-        return UUID.randomUUID().toString().replace("-", "");
+        return Ids.newCompact();
     }
 
     private static final class RunState {

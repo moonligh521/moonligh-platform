@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import com.moonligh.consult.framework.Ids;
 
 public final class InMemoryEvaluationPort implements EvaluationPort {
 
@@ -77,6 +77,6 @@ public final class InMemoryEvaluationPort implements EvaluationPort {
     }
 
     private static String newId() {
-        return UUID.randomUUID().toString().replace("-", "");
+        return Ids.newCompact();
     }
 }

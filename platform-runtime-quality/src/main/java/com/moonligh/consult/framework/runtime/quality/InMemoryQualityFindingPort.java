@@ -3,10 +3,10 @@ package com.moonligh.consult.framework.runtime.quality;
 import com.moonligh.consult.framework.runtime.contract.AggregateRef;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
+import com.moonligh.consult.framework.Ids;
 
 public final class InMemoryQualityFindingPort implements QualityFindingPort {
 
@@ -41,7 +41,7 @@ public final class InMemoryQualityFindingPort implements QualityFindingPort {
             return finding;
         }
         return new QualityFinding(
-                UUID.randomUUID().toString().replace("-", ""),
+                Ids.newCompact(),
                 finding.ruleId(),
                 finding.severity(),
                 finding.evidenceRef(),

@@ -1,8 +1,8 @@
 package com.moonligh.consult.framework.runtime.evaluation;
 
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.moonligh.consult.framework.Ids;
 
 public final class InMemoryHumanReviewPort implements HumanReviewPort {
 
@@ -14,7 +14,7 @@ public final class InMemoryHumanReviewPort implements HumanReviewPort {
         if (command == null || command.decisionType() == null) {
             throw new IllegalArgumentException("decisionType is required");
         }
-        String id = UUID.randomUUID().toString().replace("-", "");
+        String id = Ids.newCompact();
         HumanReviewTask task = new HumanReviewTask(
                 id,
                 command.aggregate(),
@@ -42,7 +42,7 @@ public final class InMemoryHumanReviewPort implements HumanReviewPort {
                     "decisionType mismatch: task=" + task.decisionType() + " command=" + command.decisionType());
         }
         ReviewDecision decision = new ReviewDecision(
-                UUID.randomUUID().toString().replace("-", ""),
+                Ids.newCompact(),
                 task.taskId(),
                 command.decisionType(),
                 command.decision(),

@@ -21,6 +21,7 @@
 
     <modules>
         <module>platform-bom</module>
+        <module>platform-runtime-contract</module>
         <module>platform-common</module>
         <module>platform-security</module>
         <module>platform-job</module>
@@ -31,7 +32,6 @@
         <module>platform-mq</module>
         <module>platform-observability</module>
         <module>platform-gateway</module>
-        <module>platform-runtime-contract</module>
         <module>platform-runtime-execution</module>
         <module>platform-runtime-tools</module>
         <module>platform-runtime-quality</module>

@@ -1,15 +1,13 @@
 package com.moonligh.consult.framework.runtime.governance;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.time.Instant;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import com.moonligh.consult.framework.Ids;
+import com.moonligh.consult.framework.Digests;
 
 public final class InMemoryReleaseGovernance implements ReleaseGovernancePort {
 
@@ -282,12 +280,7 @@ public final class InMemoryReleaseGovernance implements ReleaseGovernancePort {
                     .append(ref == null ? "" : ref.hash());
         }
         raw.append('|').append(command.evaluationReportHash() == null ? "" : command.evaluationReportHash());
-        try {
-            byte[] digest = MessageDigest.getInstance("SHA-256").digest(raw.toString().getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(digest).substring(0, 32);
-        } catch (Exception ignored) {
-            return UUID.randomUUID().toString().replace("-", "").substring(0, 32);
-        }
+        return Digests.sha256Hex(raw.toString()).substring(0, 32);
     }
 
     private static boolean eq(String left, String right) {
@@ -295,6 +288,6 @@ public final class InMemoryReleaseGovernance implements ReleaseGovernancePort {
     }
 
     private static String newId() {
-        return UUID.randomUUID().toString().replace("-", "");
+        return Ids.newCompact();
     }
 }

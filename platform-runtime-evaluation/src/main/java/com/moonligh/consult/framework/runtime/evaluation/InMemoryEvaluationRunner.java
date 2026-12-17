@@ -1,6 +1,6 @@
 package com.moonligh.consult.framework.runtime.evaluation;
 
-import java.util.UUID;
+import com.moonligh.consult.framework.Ids;
 
 /** 旁路评测执行器：只记分，不调用 EligibilityPolicy。 */
 public final class InMemoryEvaluationRunner implements EvaluationRunner {
@@ -16,7 +16,7 @@ public final class InMemoryEvaluationRunner implements EvaluationRunner {
         if (request == null || request.caseRef() == null) {
             return new EvaluationRunResult(null, "SKIPPED", null);
         }
-        String id = UUID.randomUUID().toString().replace("-", "");
+        String id = Ids.newCompact();
         EvaluationRun run = new EvaluationRun(
                 id,
                 request.runId(),
